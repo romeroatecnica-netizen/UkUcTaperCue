@@ -1,0 +1,6 @@
+{
+  "name": "UkUcTaperCue",
+  "description": "100% client-side 2026/27 UK Universal Credit 55% taper rate, £427/£710 Work Allowance, effective marginal tax rate, extra hours comparator, pension offset, AET and two-payday assessment period simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
