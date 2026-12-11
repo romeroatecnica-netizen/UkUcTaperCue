@@ -906,8 +906,10 @@ export function syncSeoHeadAndJsonLd(lang: SupportedLang, copy: TranslationPack)
     '@graph': [
       {
         '@type': 'WebApplication',
-        name: 'UkUcTaperCue',
+        '@id': canonicalUrl,
         url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
+        name: 'UkUcTaperCue',
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'All',
         inLanguage: meta.htmlLang,

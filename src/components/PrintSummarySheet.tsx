@@ -35,7 +35,7 @@ export const PrintSummarySheet: React.FC<PrintSummarySheetProps> = ({
         </div>
         <div className="text-right text-[10px] text-slate-500 font-mono tabular-nums">
           <div>{copy.printGeneratedOn}</div>
-          <div>{today} · ukuctapercue.bastelar.com</div>
+          <div>{today} · bastelar.com/uk/uc-taper-cue/</div>
         </div>
       </div>
 

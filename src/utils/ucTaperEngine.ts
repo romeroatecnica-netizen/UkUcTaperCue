@@ -1,4 +1,4 @@
-export const CANONICAL_ORIGIN = 'https://ukuctapercue.bastelar.com';
+export const CANONICAL_ORIGIN = 'https://bastelar.com/uk/uc-taper-cue';
 
 export type HouseholdType =
   | 'single_25_plus'
