@@ -27,6 +27,7 @@ import {
   syncSeoHeadAndJsonLd,
 } from './utils/i18n';
 import {
+  CANONICAL_ORIGIN,
   DEFAULT_INPUTS,
   DEFAULT_THRESHOLDS_2026,
   HouseholdType,
@@ -197,7 +198,7 @@ export default function App() {
     if (typeof window !== 'undefined') {
       return `${window.location.origin}${window.location.pathname}#uc=${encoded}`;
     }
-    return `https://bastelar.com/uk/uc-taper-cue/#uc=${encoded}`;
+    return `${CANONICAL_ORIGIN}/#uc=${encoded}`;
   }, [inputs]);
 
   const whatsappHref = useMemo(() => {
@@ -1841,7 +1842,7 @@ export default function App() {
           <p className="leading-relaxed">{copy.disclaimerText}</p>
           <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <span>
-              UkUcTaperCue · https://bastelar.com/uk/uc-taper-cue/ · 2026/27 DWP &amp; HMRC Reference Model
+              UkUcTaperCue · {CANONICAL_ORIGIN}/ · 2026/27 DWP &amp; HMRC Reference Model
             </span>
             <span>Client-Side Static Web Utility</span>
           </div>

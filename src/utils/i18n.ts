@@ -901,6 +901,17 @@ export function syncSeoHeadAndJsonLd(lang: SupportedLang, copy: TranslationPack)
     canonicalLink.setAttribute('href', canonicalUrl);
   }
 
+  const alternateLinks = document.querySelectorAll('link[rel="alternate"][hreflang]');
+  alternateLinks.forEach((link) => {
+    const hreflang = link.getAttribute('hreflang');
+    if (!hreflang) return;
+    if (hreflang === 'x-default' || hreflang === 'en' || hreflang === 'en-GB') {
+      link.setAttribute('href', `${CANONICAL_ORIGIN}/`);
+    } else {
+      link.setAttribute('href', `${CANONICAL_ORIGIN}/?lang=${hreflang}`);
+    }
+  });
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
