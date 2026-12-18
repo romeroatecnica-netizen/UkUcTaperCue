@@ -1,4 +1,5 @@
-import {CANONICAL_ORIGIN, ScenarioPresetId} from './ucTaperEngine';
+import {CANONICAL_URL} from '../config/seo';
+import {ScenarioPresetId} from './ucTaperEngine';
 
 export type SupportedLang =
   | 'en'
@@ -41,6 +42,7 @@ export interface TranslationPack {
   navTable: string;
   navGuide: string;
   navFaq: string;
+  backToHubLabel: string;
   printA4: string;
   heroTitle: string;
   heroSubtitle: string;
@@ -182,8 +184,32 @@ export interface TranslationPack {
   editorialP4: string;
   editorialH2Three: string;
   editorialP5: string;
+  editorialStepByStepTitle: string;
+  editorialSteps: string[];
+  editorialExamplesTitle: string;
+  editorialExamples: Array<{title: string; summary: string}>;
   faqTitle: string;
   faqs: Array<{q: string; a: string}>;
+  relatedToolsTitle: string;
+  relatedToolsSubtitle: string;
+  openToolLabel: string;
+  aboutTitle: string;
+  aboutP1: string;
+  aboutP2: string;
+  aboutMethodNote: string;
+  legalNoticeTitle: string;
+  legalNoticeBody: string;
+  privacyTitle: string;
+  privacyBody: string;
+  privacyPolicyLinkLabel: string;
+  cookiesTitle: string;
+  cookiesBody: string;
+  contactTitle: string;
+  contactBody: string;
+  hubLinkLabel: string;
+  bannerText: string;
+  bannerAccept: string;
+  bannerDecline: string;
   disclaimerTitle: string;
   disclaimerText: string;
 }
@@ -191,16 +217,17 @@ export interface TranslationPack {
 const EN_BASE: TranslationPack = {
   seoTitle: 'UkUcTaperCue – Universal Credit 55% Taper Rate & Work Allowance Simulator (2026/27)',
   seoDescription:
-    'Calculate your 2026/27 UK Universal Credit payment with £427/£710 Work Allowance, 55% taper rate, effective marginal tax rate, extra hours comparator, pension offset, AET and two-payday checks.',
+    'Simulate your 2026/27 UK Universal Credit payment with £427/£710 Work Allowance, 55% taper rate, effective marginal tax rate, extra hours comparator, pension offset, AET and two-payday checks.',
   navSimulator: 'Simulator',
   navComparator: 'Hours & Pension',
   navTable: 'Hours Table',
   navGuide: '2026/27 Guide',
   navFaq: 'FAQ',
+  backToHubLabel: '← All tools · bastelar.com',
   printA4: 'Print A4 Summary',
   heroTitle: 'Universal Credit 55% Taper Rate, Work Allowance & Extra Hours Simulator',
   heroSubtitle:
-    'Deterministic 2026/27 DWP & HMRC calculator comparing current vs. higher weekly hours, effective marginal tax rate, pension contribution UC recovery, AET thresholds, and 4-weekly two-payday Assessment Periods.',
+    'Deterministic 2026/27 DWP & HMRC simulator comparing current vs. higher weekly hours, effective marginal tax rate, pension contribution UC recovery, AET thresholds, and 4-weekly two-payday Assessment Periods.',
   privacyLine:
     '100% browser-local execution · Zero backend or AI calls · Never enter NINO, UTR, real names, or bank details.',
   presetHeading: 'Quick Scenarios',
@@ -363,6 +390,31 @@ const EN_BASE: TranslationPack = {
   editorialH2Three: 'UK Nations, Stepped Sensitivity Table, CSV/JSON Export & Clean A4 Printing',
   editorialP5:
     'Select England/Wales, Scotland, or Northern Ireland to apply the matching Income Tax bands and view Scotland-specific notes (Scottish Child Payment and Scottish Choices). Use the stepped hours table to spot sweet spots before committing to extra shifts, export your figures to CSV or JSON, share an encoded #uc= link with an adviser, or print a clean A4 summary sheet without menus.',
+  editorialStepByStepTitle: 'Step-by-Step Practical Walkthrough',
+  editorialSteps: [
+    'Select your household structure, UK nation (England/Wales, Scotland, or Northern Ireland), eligible children, and whether you claim LCW/LCWRA or the Carer Element to set your Maximum UC Award and Work Allowance (£427, £710, or £0).',
+    'Enter eligible monthly rent (or Local Housing Allowance cap) and registered childcare costs so the 85% Childcare Element and net out-of-pocket childcare share are factored in automatically.',
+    'Compare your current weekly hours against a target shift pattern (or direct monthly take-home pay), adjust your employee pension percentage, and toggle 4-weekly or fortnightly pay to stress-test a two-payday Assessment Period.',
+    'Inspect the side-by-side comparator, stepped hours table, and SVG chart to see your real net gain per extra hour, Effective Marginal Tax Rate (EMTR), AET conditionality status, and any £2,500 Surplus Earnings carryover.',
+  ],
+  editorialExamplesTitle: 'Worked Practical Examples (2026/27)',
+  editorialExamples: [
+    {
+      title: 'Example 1 · Single parent with 1 child & rent stepping from 16h to 28h/wk at £12.71/hr',
+      summary:
+        'With a Housing Element included, the £427/month Work Allowance protects the first £427 of net pay. Moving from 16h to 28h crosses the £991 single AET into Light Touch conditionality, while Income Tax (20%), NI (8%), and the 55% UC taper combine to an EMTR near 67.6%—leaving roughly £4.12 net gain per extra hour worked.',
+    },
+    {
+      title: 'Example 2 · Using a 5%–8% workplace pension contribution in the 55% taper band',
+      summary:
+        'Because DWP deducts 100% of employee pension contributions before applying the 55% taper, directing £100/month into a pension reduces net take-home pay far less than £100: you recover £55 in Universal Credit plus Income Tax relief, making pension saving significantly cheaper inside UC.',
+    },
+    {
+      title: 'Example 3 · 4-weekly pay hitting two paydays in one Assessment Period',
+      summary:
+        'A worker paid every 4 weeks receives 13 paydays a year across 12 UC Assessment Periods. In the double-payday month, both payslips count against a single Work Allowance, sharply lowering UC—and if combined net pay exceeds the £0-UC point by more than £2,500, the surplus carries forward into the next month.',
+    },
+  ],
   faqTitle: 'Frequently Asked Questions (2026/27 Universal Credit Taper & Paydays)',
   faqs: [
     {
@@ -382,9 +434,38 @@ const EN_BASE: TranslationPack = {
       a: 'No. UkUcTaperCue runs 100% locally in your browser using deterministic TypeScript formulas, saves only in your own browser localStorage, and never asks for NINO, UTR, names, or bank details.',
     },
   ],
+  relatedToolsTitle: 'Related Tools in bastelar.com',
+  relatedToolsSubtitle:
+    'Explore companion UK personal-finance guides and simulators from the bastelar.com catalogue.',
+  openToolLabel: 'Open guide',
+  aboutTitle: 'About bastelar.com & Methodology',
+  aboutP1:
+    'bastelar.com is an independent editorial and web-utility catalogue focused on practical personal-finance, household-budgeting, and administrative decision guides built to run transparently inside the browser.',
+  aboutP2:
+    'Every UK guide is reviewed against published DWP Universal Credit elements, Work Allowance thresholds, AET limits, Surplus Earnings rules, and HMRC/Revenue Scotland Income Tax and National Insurance bands, with editable parameters so you can audit every figure.',
+  aboutMethodNote:
+    'Methodological note: UkUcTaperCue is an orientative educational simulator executed 100% locally in your browser. It does not provide binding official, legal, or regulated financial advice; always verify final entitlements with DWP or an accredited UK benefits adviser.',
+  legalNoticeTitle: 'Legal Notice',
+  legalNoticeBody:
+    'Published by Bastelar Digital (bastelar.com). Contact responsible editorial team at contacto@bastelar.com. All content and interactive models are provided for educational orientation without warranty of official determination.',
+  privacyTitle: 'Privacy Policy (Zero-Upload Local Execution)',
+  privacyBody:
+    'This tool processes every scenario exclusively in your browser memory and does not transmit household, wage, or childcare data to any backend server. There are no active advertising networks, no third-party ad cookies, and no tracking scripts enabled.',
+  privacyPolicyLinkLabel: 'Full Privacy Policy',
+  cookiesTitle: 'Cookies & Local Storage Policy',
+  cookiesBody:
+    'UkUcTaperCue does not set third-party advertising or tracking cookies. It only uses strictly technical browser localStorage to remember your language preference and current scenario inputs on your own device; you can clear them at any time via Reset Defaults or browser settings.',
+  contactTitle: 'Contact & Privacy Rights',
+  contactBody:
+    'For editorial corrections, technical support, suggestions, or data-privacy enquiries, write directly to contacto@bastelar.com.',
+  hubLinkLabel: 'bastelar.com Catalogue',
+  bannerText:
+    'We only use technical local storage for your preferences. If optional analytics are ever enabled, you can accept or decline them here.',
+  bannerAccept: 'Accept',
+  bannerDecline: 'Technical only',
   disclaimerTitle: 'Transparent Educational & Privacy Notice',
   disclaimerText:
-    '100% client-side Universal Credit (UC) 2026/27 taper rate (55%) & Work Allowance (£427 / £710) simulator modeling Maximum UC Award (Standard, Child, Housing/LHA, 85% Childcare, LCWRA/Carer elements), earned income from weekly hours × hourly rate or direct take-home pay, Income Tax, National Insurance, pension contribution offset, Effective Marginal Tax Rate, current vs. higher-hours comparison, AET threshold (£991 single / £1,597 couple), two-payday Assessment Period & £2,500 Surplus Earnings check, Scotland/nations notes, stepped hours/earnings table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational benefit-planning utility only — DWP Universal Credit rates, Work Allowances, LHA caps, childcare limits, AET thresholds, Surplus Earnings rules, and HMRC tax/NI bands depend on official 2026/27 regulations and household circumstances; verify exact entitlements with DWP or an accredited UK benefits adviser. Never enter NINO, UTR, real names, exact addresses, bank details/sort codes, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or AI API calls.',
+    '100% client-side Universal Credit (UC) 2026/27 taper rate (55%) & Work Allowance (£427 / £710) simulator modeling Maximum UC Award (Standard, Child, Housing/LHA, 85% Childcare, LCWRA/Carer elements), earned income from weekly hours × hourly rate or direct take-home pay, Income Tax, National Insurance, pension contribution offset, Effective Marginal Tax Rate, current vs. higher-hours comparison, AET threshold (£991 single / £1,597 couple), two-payday Assessment Period & £2,500 Surplus Earnings check, Scotland/nations notes, stepped hours/earnings table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational benefit-planning utility only — DWP Universal Credit rates, Work Allowances, LHA caps, childcare limits, AET thresholds, Surplus Earnings rules, and HMRC tax/NI bands depend on official 2026/27 regulations and household circumstances; verify exact entitlements with DWP or an accredited UK benefits adviser. Never enter NINO, UTR, real names, exact addresses, bank details/sort codes, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or external API calls.',
 };
 
 const ES_PACK: TranslationPack = {
@@ -397,12 +478,13 @@ const ES_PACK: TranslationPack = {
   navTable: 'Tabla de Horas',
   navGuide: 'Guía 2026/27',
   navFaq: 'FAQ',
+  backToHubLabel: '← Volver al catálogo · bastelar.com',
   printA4: 'Imprimir A4',
   heroTitle: 'Simulador Universal Credit (55% Taper Rate, Work Allowance y Horas Extra 2026/27)',
   heroSubtitle:
-    'Calculadora determinista DWP/HMRC 2026/27 para comparar horas actuales frente a subir jornada, tasa marginal efectiva real, recuperación de UC vía pensión, umbrales AET y doble nómina en un Assessment Period.',
+    'Simulador y comparador determinista DWP/HMRC 2026/27 para evaluar horas actuales frente a subir jornada, tasa marginal efectiva real, recuperación de UC vía pensión, umbrales AET y doble nómina en un Assessment Period.',
   privacyLine:
-    '100 % ejecutado en tu navegador · Sin servidor ni APIs de IA · Nunca introduzcas NINO, UTR, nombres reales ni datos bancarios.',
+    '100 % ejecutado en tu navegador · Sin servidor ni llamadas externas · Nunca introduzcas NINO, UTR, nombres reales ni datos bancarios.',
   presetHeading: 'Escenarios Rápidos',
   presets: {
     single_parent_rent: {
@@ -547,7 +629,7 @@ const ES_PACK: TranslationPack = {
     resetAll: 'Restablecer',
   },
   printHeaderTitle: 'UkUcTaperCue — Resumen Universal Credit 2026/27 (Hoja A4)',
-  printGeneratedOn: 'Calculado localmente en el navegador',
+  printGeneratedOn: 'Generado localmente en el navegador',
   editorialH2One: 'Cómo funcionan la Work Allowance (£427 / £710) y el 55% Taper Rate con Tax y NI',
   editorialH3One: 'Por qué tu tasa marginal real ronda el 68 %–75 % al subir horas',
   editorialP1:
@@ -563,6 +645,31 @@ const ES_PACK: TranslationPack = {
   editorialH2Three: 'Naciones del Reino Unido, tabla escalonada, exportación CSV/JSON e impresión A4',
   editorialP5:
     'Alterna entre Inglaterra/Gales, Escocia (con nota sobre Scottish Child Payment y Scottish Choices) e Irlanda del Norte, exporta tus escenarios a CSV o JSON, guarda automáticamente en localStorage e imprime una hoja resumen A4 limpia sin menús.',
+  editorialStepByStepTitle: 'Recorrido Práctico Paso a Paso',
+  editorialSteps: [
+    'Indica la estructura de tu hogar, nación del Reino Unido (Inglaterra/Gales, Escocia o Irlanda del Norte), hijos elegibles y si percibes LCW/LCWRA o Carer Element para fijar tu Maximum UC Award y Work Allowance (£427, £710 o £0).',
+    'Introduce el alquiler elegible o tope LHA mensual y el coste de guardería registrada para aplicar automáticamente el 85 % de Childcare Element y el desembolso neto real.',
+    'Compara tus horas semanales actuales frente al objetivo (o salario neto directo), ajusta el porcentaje de aportación a pensión y activa la frecuencia de 4 semanas o quincenal para simular un mes de doble nómina.',
+    'Revisa el comparador lado a lado, la tabla escalonada y el gráfico SVG para conocer tu ganancia neta por hora extra, tu EMTR %, el cruce del umbral AET y el posible arrastre de Surplus Earnings (£2,500).',
+  ],
+  editorialExamplesTitle: 'Ejemplos Prácticos Orientativos (2026/27)',
+  editorialExamples: [
+    {
+      title: 'Ejemplo 1 · Monoparental con 1 hijo y alquiler pasando de 16h a 28h/sem a £12.71/h',
+      summary:
+        'Al incluir Housing Element, la Work Allowance de £427/mes protege las primeras £427 netas. Subir de 16h a 28h supera el AET individual de £991 hacia Light Touch, mientras Income Tax (20 %), NI (8 %) y el taper del 55 % sitúan la EMTR en torno al 67,6 % (unas £4.12 netas limpias por hora adicional).',
+    },
+    {
+      title: 'Ejemplo 2 · Aportar un 5 %–8 % a pensión laboral dentro del tramo de taper',
+      summary:
+        'Como el DWP resta el 100 % de las aportaciones a pensión antes del taper del 55 %, cada £100 dirigido a pensión recupera £55 de Universal Credit además del alivio de Income Tax, reduciendo drásticamente el coste neto de ahorrar para jubilación.',
+    },
+    {
+      title: 'Ejemplo 3 · Cobro cada 4 semanas con dos nóminas en un mismo Assessment Period',
+      summary:
+        'Con 13 pagas de 4 semanas al año frente a 12 Assessment Periods mensuales, un mes recibe dos nóminas juntas contra una sola Work Allowance, recortando el pago de UC y activando Surplus Earnings si el neto excede en más de £2,500 el punto donde UC llega a cero.',
+    },
+  ],
   faqTitle: 'Preguntas Frecuentes sobre Universal Credit 2026/27',
   faqs: [
     {
@@ -579,9 +686,38 @@ const ES_PACK: TranslationPack = {
     },
     {
       q: '¿Se envían mis datos a algún servidor externo?',
-      a: 'Nunca. Todo el cálculo se ejecuta al 100 % en tu navegador sin backend ni llamadas a APIs externas.',
+      a: 'Nunca. Todo el simulador se ejecuta al 100 % en tu navegador sin backend ni llamadas a APIs externas.',
     },
   ],
+  relatedToolsTitle: 'Herramientas relacionadas en bastelar.com',
+  relatedToolsSubtitle:
+    'Explora otras guías y simuladores prácticos de Reino Unido dentro del catálogo de bastelar.com.',
+  openToolLabel: 'Abrir guía',
+  aboutTitle: 'Sobre nosotros y metodología (bastelar.com)',
+  aboutP1:
+    'bastelar.com es un catálogo editorial independiente de guías prácticas, simuladores y esquemas de decisión sobre finanzas personales, presupuesto familiar y trámites cotidianos ejecutados directamente en el navegador.',
+  aboutP2:
+    'Cada guía del bloque de Reino Unido se revisa frente a los parámetros publicados por DWP (Universal Credit, Work Allowance, AET y Surplus Earnings) y HMRC/Revenue Scotland, permitiendo editar cada umbral para auditar los resultados con transparencia.',
+  aboutMethodNote:
+    'Nota metodológica: UkUcTaperCue tiene carácter estrictamente orientativo y educativo, se ejecuta al 100 % en local en tu navegador y no constituye asesoramiento oficial, fiscal ni jurídico vinculante.',
+  legalNoticeTitle: 'Aviso Legal',
+  legalNoticeBody:
+    'Titularidad editorial de Bastelar Digital (bastelar.com). Contacto oficial del responsable: contacto@bastelar.com. Los contenidos y simulaciones son meramente orientativos y no sustituyen resoluciones oficiales del DWP o HMRC.',
+  privacyTitle: 'Política de Privacidad (Ejecución 100 % local)',
+  privacyBody:
+    'Esta aplicación procesa todos los escenarios localmente en tu navegador sin subir datos salariales ni familiares a servidores propios. No hay anuncios activos, ni cookies publicitarias de terceros, ni scripts de seguimiento.',
+  privacyPolicyLinkLabel: 'Política de Privacidad completa',
+  cookiesTitle: 'Política de Cookies y Almacenamiento Local',
+  cookiesBody:
+    'UkUcTaperCue no instala cookies publicitarias ni analíticas de terceros. Únicamente emplea localStorage estrictamente técnico en tu dispositivo para conservar tu idioma y tus escenarios de prueba; puedes borrarlo en cualquier momento con Restablecer o desde tu navegador.',
+  contactTitle: 'Contacto y derechos de privacidad',
+  contactBody:
+    'Para soporte técnico, sugerencias editoriales o ejercicio de derechos de privacidad, escribe a contacto@bastelar.com.',
+  hubLinkLabel: 'Catálogo bastelar.com',
+  bannerText:
+    'Solo empleamos almacenamiento local técnico para tus preferencias. Si en el futuro se activara analítica opcional, podrás aceptarla o rechazarla aquí.',
+  bannerAccept: 'Aceptar',
+  bannerDecline: 'Solo técnico',
   disclaimerTitle: 'Aviso Transparente Educativo y de Privacidad',
   disclaimerText: EN_BASE.disclaimerText,
 };
@@ -624,10 +760,13 @@ const EXTRA_OVERRIDES: Partial<Record<SupportedLang, Partial<TranslationPack>>> 
     navTable: 'Stundentabelle',
     navGuide: 'Leitfaden 2026/27',
     navFaq: 'FAQ',
+    backToHubLabel: '← Zur Übersicht · bastelar.com',
     printA4: 'A4 Drucken',
     heroTitle: 'Universal Credit 2026/27 Simulator (55 % Taper Rate & Work Allowance)',
     heroSubtitle:
-      'Deterministischer DWP/HMRC-Rechner für effektiven Grenzsteuersatz, Überstunden, Rentenbeiträge, AET-Schwellen (£991/£1.597) und Doppelzahlung im Assessment Period.',
+      'Deterministischer DWP/HMRC-Simulator und Leitfaden für effektiven Grenzsteuersatz, Überstunden, Rentenbeiträge, AET-Schwellen (£991/£1.597) und Doppelzahlung im Assessment Period.',
+    relatedToolsTitle: 'Ähnliche Tools auf bastelar.com',
+    openToolLabel: 'Leitfaden öffnen',
     privacyLine: '100 % lokal im Browser · Kein Server · Geben Sie niemals NINO, UTR oder Bankdaten ein.',
     presetHeading: 'Schnell-Szenarien',
     kpiMaxUcAward: 'Maximaler UC-Anspruch',
@@ -658,7 +797,7 @@ const EXTRA_OVERRIDES: Partial<Record<SupportedLang, Partial<TranslationPack>>> 
     printA4: 'Imprimir A4',
     heroTitle: 'Simulador Universal Credit 2026/27 (Taper 55%, Work Allowance £427/£710)',
     heroSubtitle:
-      'Calculadora determinística DWP/HMRC para comparar horas semanais, taxa marginal efetiva, pensão, limiar AET e dois salários no mesmo Assessment Period.',
+      'Simulador e guia prático DWP/HMRC para comparar horas semanais, taxa marginal efetiva, pensão, limiar AET e dois salários no mesmo Assessment Period.',
     privacyLine: '100% no navegador · Sem servidor · Nunca insira NINO, UTR, nomes reais ou dados bancários.',
     presetHeading: 'Cenários Rápidos',
     kpiMaxUcAward: 'UC Máximo',
@@ -689,7 +828,7 @@ const EXTRA_OVERRIDES: Partial<Record<SupportedLang, Partial<TranslationPack>>> 
     printA4: 'طباعة A4',
     heroTitle: 'محاكي Universal Credit 2026/27 (نسبة الاستقطاع 55% وبدل العمل)',
     heroSubtitle:
-      'حاسبة دقيقة لقواعد DWP وHMRC لمقارنة زيادة ساعات العمل، ومعدل الضريبة الهامشي الفعلي، وتأثير التقاعد، وحد AET، واستلام راتبين في فترة تقييم واحدة.',
+      'محاكي ودليل عملي لقواعد DWP وHMRC لمقارنة زيادة ساعات العمل، ومعدل الضريبة الهامشي الفعلي، وتأثير التقاعد، وحد AET، واستلام راتبين في فترة تقييم واحدة.',
     privacyLine: 'يعمل 100% محلياً في متصفحك · بدون خادم · لا تدخل أبداً رقم NINO أو البيانات البنكية.',
     presetHeading: 'سيناريوهات جاهزة',
     kpiMaxUcAward: 'الحد الأقصى لـ UC',
@@ -720,7 +859,7 @@ const EXTRA_OVERRIDES: Partial<Record<SupportedLang, Partial<TranslationPack>>> 
     printA4: 'A4 प्रिंट',
     heroTitle: 'Universal Credit 2026/27 सिमुलेटर (55% टेपर और Work Allowance)',
     heroSubtitle:
-      'अतिरिक्त कार्य घंटों, प्रभावी सीमांत कर दर, पेंशन बचत, AET सीमा और एक ही Assessment Period में दो वेतन की तुलना के लिए 100% ब्राउज़र कैलकुलेटर।',
+      'अतिरिक्त कार्य घंटों, प्रभावी सीमांत कर दर, पेंशन बचत, AET सीमा और एक ही Assessment Period में दो वेतन की तुलना के लिए 100% ब्राउज़र सिमुलेटर और गाइड।',
     privacyLine: '100% ब्राउज़र में स्थानीय · कोई सर्वर नहीं · कभी भी NINO, UTR या बैंक विवरण दर्ज न करें।',
     presetHeading: 'त्वरित परिदृश्य',
     kpiMaxUcAward: 'अधिकतम UC',
@@ -870,10 +1009,8 @@ export function detectInitialLang(): SupportedLang {
   return 'en';
 }
 
-export function getCanonicalUrlForLang(lang: SupportedLang): string {
-  return lang === 'en'
-    ? `${CANONICAL_ORIGIN}/`
-    : `${CANONICAL_ORIGIN}/?lang=${lang}`;
+export function getCanonicalUrlForLang(): string {
+  return CANONICAL_URL;
 }
 
 export function syncSeoHeadAndJsonLd(lang: SupportedLang, copy: TranslationPack): void {
@@ -882,7 +1019,7 @@ export function syncSeoHeadAndJsonLd(lang: SupportedLang, copy: TranslationPack)
   document.documentElement.lang = meta.htmlLang;
   document.documentElement.dir = meta.dir;
 
-  const canonicalUrl = getCanonicalUrlForLang(lang);
+  const canonicalUrl = CANONICAL_URL;
   document.title = copy.seoTitle;
 
   const updateMeta = (selector: string, content: string) => {
@@ -903,13 +1040,7 @@ export function syncSeoHeadAndJsonLd(lang: SupportedLang, copy: TranslationPack)
 
   const alternateLinks = document.querySelectorAll('link[rel="alternate"][hreflang]');
   alternateLinks.forEach((link) => {
-    const hreflang = link.getAttribute('hreflang');
-    if (!hreflang) return;
-    if (hreflang === 'x-default' || hreflang === 'en' || hreflang === 'en-GB') {
-      link.setAttribute('href', `${CANONICAL_ORIGIN}/`);
-    } else {
-      link.setAttribute('href', `${CANONICAL_ORIGIN}/?lang=${hreflang}`);
-    }
+    link.setAttribute('href', canonicalUrl);
   });
 
   const jsonLd = {

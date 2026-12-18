@@ -1,4 +1,4 @@
-export const CANONICAL_ORIGIN = 'https://bastelar.com/uk/ukuctapercue';
+export {CANONICAL_ORIGIN} from '../config/seo';
 
 export type HouseholdType =
   | 'single_25_plus'

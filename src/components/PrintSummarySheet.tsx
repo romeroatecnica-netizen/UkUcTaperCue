@@ -1,4 +1,5 @@
 import React from 'react';
+import {CANONICAL_URL} from '../config/seo';
 import {TranslationPack} from '../utils/i18n';
 import {
   SteppedHoursRow,
@@ -35,7 +36,7 @@ export const PrintSummarySheet: React.FC<PrintSummarySheetProps> = ({
         </div>
         <div className="text-right text-[10px] text-slate-500 font-mono tabular-nums">
           <div>{copy.printGeneratedOn}</div>
-          <div>{today} · https://bastelar.com/uk/ukuctapercue/</div>
+          <div>{today} · {CANONICAL_URL}</div>
         </div>
       </div>
 

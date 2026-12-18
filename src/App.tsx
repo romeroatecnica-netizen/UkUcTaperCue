@@ -16,18 +16,25 @@ import {
   SlidersHorizontal,
   Upload,
 } from 'lucide-react';
+import {ConditionalPrivacyBanner} from './components/ConditionalPrivacyBanner';
 import {PrintSummarySheet} from './components/PrintSummarySheet';
 import {UcCompositionChart} from './components/UcCompositionChart';
 import {UkUcTaperCueSvg} from './components/UkUcTaperCueSvg';
+import {
+  CANONICAL_URL,
+  CONTACT_EMAIL,
+  HUB_HOME_URL,
+  PRIVACY_POLICY_URL,
+  RELATED_TOOLS,
+} from './config/seo';
+import {useSeo} from './hooks/useSeo';
 import {
   LANG_OPTIONS,
   SupportedLang,
   detectInitialLang,
   getTranslations,
-  syncSeoHeadAndJsonLd,
 } from './utils/i18n';
 import {
-  CANONICAL_ORIGIN,
   DEFAULT_INPUTS,
   DEFAULT_THRESHOLDS_2026,
   HouseholdType,
@@ -105,15 +112,16 @@ export default function App() {
 
   const copy = useMemo(() => getTranslations(lang), [lang]);
 
-  // Sync SEO meta tags, canonical, dir="rtl|ltr", and dynamic JSON-LD
+  // Sync SEO meta tags, clean canonical, dir="rtl|ltr", and dynamic JSON-LD
+  useSeo(lang, copy);
+
   useEffect(() => {
-    syncSeoHeadAndJsonLd(lang, copy);
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, lang);
     } catch {
       // Ignore storage failures
     }
-  }, [lang, copy]);
+  }, [lang]);
 
   // Auto-save inputs to localStorage
   useEffect(() => {
@@ -153,12 +161,10 @@ export default function App() {
     setLang(nextLang);
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
-      if (nextLang === 'en') {
+      if (url.searchParams.has('lang')) {
         url.searchParams.delete('lang');
-      } else {
-        url.searchParams.set('lang', nextLang);
+        window.history.replaceState(null, '', url.toString());
       }
-      window.history.replaceState(null, '', url.toString());
     }
   };
 
@@ -198,7 +204,7 @@ export default function App() {
     if (typeof window !== 'undefined') {
       return `${window.location.origin}${window.location.pathname}#uc=${encoded}`;
     }
-    return `${CANONICAL_ORIGIN}/#uc=${encoded}`;
+    return `${CANONICAL_URL}#uc=${encoded}`;
   }, [inputs]);
 
   const whatsappHref = useMemo(() => {
@@ -320,13 +326,24 @@ export default function App() {
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
       {/* Top Bar: 3 zones, single row, no decorative badges or status tickers */}
       <header className="no-print bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          <a
-            href="#simulator"
-            className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
-          >
-            UkUcTaperCue
-          </a>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-6">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <a
+              href={HUB_HOME_URL}
+              className="text-xs font-semibold text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              {copy.backToHubLabel}
+            </a>
+            <span className="text-slate-300 hidden sm:inline" aria-hidden="true">
+              /
+            </span>
+            <a
+              href="#simulator"
+              className="hidden sm:inline font-display text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+            >
+              UkUcTaperCue
+            </a>
+          </div>
 
           <nav
             aria-label="Primary navigation"
@@ -1794,6 +1811,38 @@ export default function App() {
               {copy.editorialP5}
             </p>
           </section>
+
+          <section className="border-t border-slate-200 pt-6 space-y-3">
+            <h3 className="text-base font-semibold text-[#1E40AF]">
+              {copy.editorialStepByStepTitle}
+            </h3>
+            <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 leading-relaxed max-w-4xl">
+              {copy.editorialSteps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="border-t border-slate-200 pt-6 space-y-3">
+            <h3 className="text-base font-semibold text-[#1E40AF]">
+              {copy.editorialExamplesTitle}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {copy.editorialExamples.map((ex) => (
+                <div
+                  key={ex.title}
+                  className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-1.5"
+                >
+                  <div className="text-xs font-bold text-slate-900">
+                    {ex.title}
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {ex.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
         </article>
 
         {/* FAQ Accordion */}
@@ -1836,18 +1885,194 @@ export default function App() {
           </div>
         </section>
 
-        {/* Transparent Educational & Privacy Disclaimer Footer */}
-        <footer className="bg-slate-100 border border-slate-200 rounded-xl p-6 text-xs text-slate-600 space-y-2">
-          <div className="font-bold text-slate-800">{copy.disclaimerTitle}</div>
-          <p className="leading-relaxed">{copy.disclaimerText}</p>
+        {/* Related Tools in bastelar.com (3 official canonical links) */}
+        <section
+          id="related-tools"
+          aria-label={copy.relatedToolsTitle}
+          className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4"
+        >
+          <div>
+            <h2 className="text-lg font-bold text-slate-900">
+              {copy.relatedToolsTitle}
+            </h2>
+            <p className="text-sm text-slate-600 mt-1">
+              {copy.relatedToolsSubtitle}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {RELATED_TOOLS.map((tool) => {
+              const title =
+                lang === 'es'
+                  ? tool.nameEs
+                  : lang === 'de'
+                  ? tool.nameDe
+                  : tool.nameEn;
+              const desc =
+                lang === 'es'
+                  ? tool.descEs
+                  : lang === 'de'
+                  ? tool.descDe
+                  : tool.descEn;
+              return (
+                <a
+                  key={tool.id}
+                  href={tool.url}
+                  className="group block bg-slate-50 hover:bg-blue-50/50 border border-slate-200 hover:border-[#1E40AF] rounded-xl p-4 transition-colors"
+                >
+                  <div className="text-sm font-bold text-slate-900 group-hover:text-[#1E40AF]">
+                    {title}
+                  </div>
+                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    {desc}
+                  </p>
+                  <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#1E40AF]">
+                    <span>{copy.openToolLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* About Us, Legal, Privacy, Cookies & Contact (visible in initial DOM) */}
+        <section
+          id="about"
+          className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6"
+        >
+          <div className="space-y-2.5">
+            <h2 className="text-lg font-bold text-slate-900">
+              {copy.aboutTitle}
+            </h2>
+            <p className="text-sm text-slate-700 leading-relaxed max-w-4xl">
+              {copy.aboutP1}
+            </p>
+            <p className="text-sm text-slate-700 leading-relaxed max-w-4xl">
+              {copy.aboutP2}
+            </p>
+            <p className="text-xs text-slate-600 leading-relaxed max-w-4xl">
+              {copy.aboutMethodNote}
+            </p>
+          </div>
+
+          <div className="border-t border-slate-200 pt-5 grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-700">
+            <div id="privacy-local" className="space-y-1.5">
+              <h3 className="text-sm font-bold text-slate-900">
+                {copy.privacyTitle}
+              </h3>
+              <p className="leading-relaxed">{copy.privacyBody}</p>
+              <a
+                href={PRIVACY_POLICY_URL}
+                className="inline-block font-semibold text-[#1E40AF] hover:underline"
+              >
+                {copy.privacyPolicyLinkLabel} →
+              </a>
+            </div>
+
+            <div id="cookies-policy" className="space-y-1.5">
+              <h3 className="text-sm font-bold text-slate-900">
+                {copy.cookiesTitle}
+              </h3>
+              <p className="leading-relaxed">{copy.cookiesBody}</p>
+            </div>
+
+            <div id="legal-notice" className="space-y-1.5">
+              <h3 className="text-sm font-bold text-slate-900">
+                {copy.legalNoticeTitle}
+              </h3>
+              <p className="leading-relaxed">{copy.legalNoticeBody}</p>
+            </div>
+
+            <div id="contact" className="space-y-1.5">
+              <h3 className="text-sm font-bold text-slate-900">
+                {copy.contactTitle}
+              </h3>
+              <p className="leading-relaxed">{copy.contactBody}</p>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-block font-semibold text-[#1E40AF] hover:underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Transparent Educational & Legal Footer */}
+        <footer className="bg-slate-100 border border-slate-200 rounded-xl p-6 text-xs text-slate-600 space-y-3">
+          <nav
+            aria-label="Legal and catalogue links"
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-700"
+          >
+            <a
+              href={HUB_HOME_URL}
+              className="text-[#1E40AF] hover:underline whitespace-nowrap"
+            >
+              {copy.hubLinkLabel}
+            </a>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <a
+              href={PRIVACY_POLICY_URL}
+              className="hover:text-[#1E40AF] hover:underline whitespace-nowrap"
+            >
+              {copy.privacyPolicyLinkLabel}
+            </a>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <a
+              href="#cookies-policy"
+              className="hover:text-[#1E40AF] hover:underline whitespace-nowrap"
+            >
+              {copy.cookiesTitle}
+            </a>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <a
+              href="#legal-notice"
+              className="hover:text-[#1E40AF] hover:underline whitespace-nowrap"
+            >
+              {copy.legalNoticeTitle}
+            </a>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="hover:text-[#1E40AF] hover:underline whitespace-nowrap"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <a
+              href="#about"
+              className="hover:text-[#1E40AF] hover:underline whitespace-nowrap"
+            >
+              {copy.aboutTitle}
+            </a>
+          </nav>
+
+          <div className="pt-2 border-t border-slate-200/80 space-y-1.5">
+            <div className="font-bold text-slate-800">{copy.disclaimerTitle}</div>
+            <p className="leading-relaxed">{copy.disclaimerText}</p>
+          </div>
+
           <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <span>
-              UkUcTaperCue · {CANONICAL_ORIGIN}/ · 2026/27 DWP &amp; HMRC Reference Model
+              UkUcTaperCue · {CANONICAL_URL} · 2026/27 DWP &amp; HMRC Reference Model
             </span>
             <span>Client-Side Static Web Utility</span>
           </div>
         </footer>
       </main>
+
+      {/* Conditional Privacy Banner (hidden by default when no analytics/non-technical cookies exist) */}
+      <ConditionalPrivacyBanner copy={copy} />
 
       {/* Dedicated A4 Print View */}
       <PrintSummarySheet
